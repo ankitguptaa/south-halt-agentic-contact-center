@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from src.models.chat import ChatRequest, ChatResponse
+from src.orchestration.orchestrator import AgentOrchestrator
 
 app = FastAPI(
     title="South Halt Agentic Contact Center",
@@ -22,3 +24,9 @@ def health():
         "status": "healthy",
         "service": "contact-center-api"
     }
+
+orchestrator = AgentOrchestrator()
+
+@app.post("/api/v1/chat", response_model=ChatResponse)
+def chat(request: ChatRequest):
+    return orchestrator.process(request)
