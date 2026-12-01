@@ -27,6 +27,9 @@ def health():
 
 orchestrator = AgentOrchestrator()
 
-@app.post("/api/v1/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
-    return orchestrator.process(request)
+@app.post(
+    "/api/v1/chat",
+    response_model=ChatResponse
+)
+async def chat(request: ChatRequest):
+    return await orchestrator.process(request)
